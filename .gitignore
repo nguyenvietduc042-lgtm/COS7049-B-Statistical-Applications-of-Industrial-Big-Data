@@ -1,0 +1,21 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Experimental checkpoints
+checkpoints/
+
+# Dataset - download separately from Kaggle
+data/
+
+# Raw experimental outputs
+results/**/raw_results/
+
+# Supplementary audit and metadata
+results/data_audit/
+results/metadata/

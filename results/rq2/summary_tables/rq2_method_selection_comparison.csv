@@ -1,0 +1,7 @@
+imputation_method,previous_rq2,revised_rq2,status,category,rq1_mae
+global_mean,True,True,Retained,Unconditional statistical baseline,142.5017
+hour_mean,True,False,Removed,Coarse diurnal group mean,86.8528
+hour_weekday_mean,True,True,Retained,Calendar-based statistical imputation,70.7659
+linear_interpolation,True,True,Retained,Local temporal reconstruction,108.9326
+seasonal_168h,False,True,Added,Weekly seasonal reconstruction,57.6896
+knn_regression,True,True,Retained,Contextual machine learning,82.1855

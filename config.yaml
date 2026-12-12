@@ -1,0 +1,82 @@
+project:
+  name: "COS7049-B CW2 Bike-Sharing Demand Imputation & Forecasting"
+  title: "A Critical Evaluation of Data Imputation Strategies and Their Impact on Bike-Sharing Demand Prediction"
+  dataset_version: "kaggle-bike-sharing-demand-v1"
+  seed_list: [42, 123, 2026, 7, 21, 55, 77, 99, 101, 202, 303, 404, 505, 606, 707, 808, 909, 1001, 1234, 2025]
+
+paths:
+  base_dir: "."
+  train_csv: "data/original/train.csv"
+  test_csv: "data/original/test.csv"
+  sample_submission_csv: "data/original/sampleSubmission.csv"
+  outputs_dir: "results"
+  checkpoints_dir: "checkpoints"
+  logs_dir: "logs"
+
+data:
+  target_col: "count"
+  leakage_cols: ["casual", "registered"]
+  datetime_col: "datetime"
+
+rq1:
+  missing_rates: [0.10, 0.30, 0.50]
+  stress_test_rates: [0.90]
+  patterns: ["mcar", "block_6h", "block_24h"]
+  methods:
+    - "global_mean"
+    - "global_median"
+    - "hour_mean"
+    - "hour_daytype_mean"
+    - "hour_weekday_mean"
+    - "linear_interpolation"
+    - "forward_fill"
+    - "seasonal_168h"
+    - "knn_regression"
+  knn:
+    n_neighbors: 7
+    weights: "distance"
+    metric: "euclidean"
+    feature_cols: ["hour", "weekday", "month", "season", "holiday", "workingday", "weather", "temp", "atemp", "humidity", "windspeed"]
+  hour_weekday_min_count: 3
+
+rq2:
+  missing_rates: [0.10, 0.30, 0.50]
+  patterns: ["mcar", "block_24h"]
+  imputation_methods:
+    - "global_mean"
+    - "hour_weekday_mean"
+    - "linear_interpolation"
+    - "seasonal_168h"
+    - "knn_regression"
+  forecasting_models:
+    - "seasonal_naive"
+    - "ridge_regression"
+    - "random_forest"
+    - "xgboost"
+    - "sarimax"
+  xgboost:
+    n_estimators: 250
+    max_depth: 6
+    learning_rate: 0.05
+    random_state: 42
+    n_jobs: 1
+  sarimax:
+    order: [1, 0, 0]
+    seasonal_order: [1, 0, 0, 24]
+    maxiter: 50
+  split:
+    train_frac: 0.70
+    val_frac: 0.15
+    test_frac: 0.15
+  ridge:
+    alphas: [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]
+  random_forest:
+    n_estimators: 200
+    max_depth: 16
+    min_samples_leaf: 5
+    random_state: 42
+    n_jobs: 4
+  peak_hour_quantile: 0.80
+  smoke_test_subset:
+    seeds: [42, 123]
+    missing_rates: [0.10]
